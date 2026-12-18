@@ -1,0 +1,18 @@
+{
+  "name": "DAP 漢字 — Belajar Kanji JFT A1–A2.2",
+  "short_name": "DAP Kanji",
+  "description": "Aplikasi belajar kosakata kanji JFT-Basic A1 (N5) dan A2.1–A2.2 (N4) offline dengan flashcard, quiz, dan suara.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e061d",
+  "theme_color": "#0e061d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

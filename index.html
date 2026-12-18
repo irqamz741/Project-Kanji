@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0e061d" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>DAP 漢字 v6 — Belajar Kanji JFT A1–A2.2</title>
+  <style>
+    :root {
+      --bg-base: #0e061d;
+      --bg-card: rgba(34, 18, 62, 0.72);
+      --bg-card-solid: rgba(32, 17, 58, 0.92);
+      --border-glass: rgba(196, 165, 255, 0.16);
+      --border-strong: rgba(196, 165, 255, 0.34);
+      --purple-main: #8b5cf6;
+      --purple-light: #c4b5fd;
+      --purple-glow: rgba(139, 92, 246, 0.45);
+      --aqua: #309df0;
+      --mint: #2dd4bf;
+      --danger: #fb7185;
+      --text-main: #f8f5ff;
+      --text-sub: #b8a8d8;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --nav-height: 74px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Fixed background dipisah ke pseudo-element agar tidak kedip putih saat scroll cepat di Brave/Chromium Android */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 82% 14%, rgba(139, 92, 246, 0.32) 0%, rgba(139, 92, 246, 0) 42%),
+        radial-gradient(circle at 15% 40%, rgba(48, 157, 240, 0.14) 0%, rgba(48, 157, 240, 0) 40%),
+        radial-gradient(circle at 50% 100%, rgba(88, 28, 135, 0.36) 0%, rgba(14, 6, 29, 0) 55%),
+        linear-gradient(180deg, #120726 0%, #0e061d 100%);
+      transform: translate3d(0, 0, 0);
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px 16px calc(var(--nav-height) + 34px);
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.45), rgba(59, 7, 100, 0.7));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.92); }
+
+    .level-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .level-btn {
+      padding: 12px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .level-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, #6d28d9, #9333ea);
+      border-color: rgba(216, 180, 254, 0.55);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.42);
+    }
+
+    .view {
+      display: none;
+      animation: fadeUp 0.22s ease;
+    }
+    .view.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(67, 28, 128, 0.78), rgba(29, 13, 56, 0.85));
+    }
+
+    .hero-badge {
+      font-size: 12px;
+      color: var(--purple-light);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 0;
+      max-width: 82%;
+    }
+
+    .hero-accent {
+      width: 38px;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--purple-light), var(--aqua));
+      margin-top: 14px;
+    }
+
+    .hero-deco {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 46px;
+      color: rgba(196, 181, 253, 0.45);
+      pointer-events: none;
+    }
+
+    .progress-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      flex-shrink: 0;
+    }
+
+    .ring-wrap svg {
+      width: 112px;
+      height: 112px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.1);
+      stroke-width: 10;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: url(#ringGrad);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 289;
+      stroke-dashoffset: 289;
+      transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.35));
+    }
+
+    .ring-runner {
+      fill: none;
+      stroke: url(#runGrad);
+      stroke-width: 10;
+      stroke-linecap: round;
+      opacity: 0;
+      --run-start: 28px;
+      --run-end: -200px;
+      stroke-dasharray: 28 320;
+      stroke-dashoffset: var(--run-start);
+      pointer-events: none;
+      animation: lazyRunOneWay 3.8s cubic-bezier(0.35, 0.05, 0.25, 1) infinite;
+      filter: drop-shadow(0 0 8px rgba(48, 157, 240, 0.95));
+    }
+
+    @keyframes lazyRunOneWay {
+      0% {
+        stroke-dashoffset: var(--run-start);
+        opacity: 0;
+        filter: drop-shadow(0 0 4px rgba(196, 181, 253, 0.6));
+      }
+      10% {
+        opacity: 1;
+        filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.9));
+      }
+      35% {
+        opacity: 1;
+        filter: drop-shadow(0 0 11px rgba(48, 157, 240, 0.95));
+      }
+      55% {
+        stroke-dashoffset: var(--run-end);
+        opacity: 0.95;
+        filter: drop-shadow(0 0 10px rgba(196, 181, 253, 0.95));
+      }
+      65% {
+        stroke-dashoffset: var(--run-end);
+        opacity: 0;
+      }
+      100% {
+        stroke-dashoffset: var(--run-end);
+        opacity: 0;
+      }
+    }
+
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-pct {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .ring-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .stats-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      padding-left: 18px;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(139, 92, 246, 0.22);
+      border: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .stat-name {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 12px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--purple-light), var(--purple-main));
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--purple-light);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .action-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      margin-bottom: 14px;
+      transition: transform 0.15s ease;
+    }
+
+    .action-card:active { transform: scale(0.985); }
+
+    .action-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .action-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: rgba(139, 92, 246, 0.28);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .action-title { font-size: 15px; font-weight: 800; }
+    .action-desc { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+
+    .circle-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(139, 92, 246, 0.25);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .feature-card {
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.15s ease;
+    }
+
+    .feature-card:active { transform: scale(0.97); }
+
+    .feature-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Materi View — anti-glitch penuh */
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border-glass);
+      background: rgba(25, 12, 48, 0.9);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .search-box:focus { border-color: var(--purple-light); }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: rgba(139, 92, 246, 0.35);
+      border-color: var(--purple-light);
+      color: #fff;
+    }
+
+    .materi-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .materi-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: var(--bg-card-solid);
+      border: 1px solid rgba(196, 165, 255, 0.14);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 76px;
+    }
+
+    .materi-kanji {
+      font-size: 19px;
+      font-weight: 800;
+      min-width: 82px;
+      max-width: 112px;
+      min-height: 52px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.2;
+      border-radius: 14px;
+      background: rgba(139, 92, 246, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+      word-break: break-all;
+    }
+
+    .materi-kanji.long {
+      font-size: 15px;
+    }
+
+    .materi-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .materi-info h4 {
+      margin: 0 0 3px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .materi-info p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .materi-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mini-btn.done {
+      background: rgba(45, 212, 191, 0.22);
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+
+    /* Statistik View */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-box {
+      text-align: center;
+      padding: 16px 12px;
+    }
+
+    .kpi-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--purple-light);
+    }
+
+    .kpi-lbl {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--purple-main), var(--mint));
+      transition: width 0.4s ease;
+    }
+
+    /* Settings View */
+    .settings-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 2px;
+    }
+
+    .settings-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin: 0 0 16px;
+    }
+
+    .setting-card {
+      margin-bottom: 14px;
+    }
+
+    .target-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .pill-badge {
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(139, 92, 246, 0.25);
+      border: 1px solid var(--border-strong);
+      color: var(--purple-light);
+    }
+
+    .pill-badge.mint {
+      background: rgba(45, 212, 191, 0.14);
+      border-color: rgba(45, 212, 191, 0.5);
+      color: var(--mint);
+    }
+
+    .target-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .target-btn {
+      padding: 11px;
+      border-radius: 14px;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .target-btn.active {
+      background: rgba(139, 92, 246, 0.35);
+      border-color: var(--purple-light);
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.3);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .toggle-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .toggle-row:first-child { padding-top: 0; }
+
+    .toggle-lbl h4 { margin: 0; font-size: 14px; font-weight: 700; }
+    .toggle-lbl p { margin: 2px 0 0; font-size: 12px; color: var(--text-sub); }
+
+    .switch {
+      width: 50px;
+      height: 28px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch.on {
+      background: linear-gradient(90deg, #7c3aed, #309df0);
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s ease;
+    }
+
+    .switch.on::after {
+      transform: translateX(22px);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(216, 180, 254, 0.5);
+      background: linear-gradient(135deg, #6d28d9, #9333ea);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35);
+    }
+
+    .btn-secondary {
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(48, 157, 240, 0.45);
+      background: rgba(48, 157, 240, 0.16);
+      color: #e0f2fe;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      background: rgba(251, 113, 133, 0.1);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(8, 3, 18, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, rgba(36, 18, 68, 0.96), rgba(18, 8, 36, 0.98));
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h3 { margin: 0; font-size: 17px; }
+
+    .fc-scene {
+      perspective: 1000px;
+      margin-bottom: 16px;
+    }
+
+    .fc-inner {
+      position: relative;
+      width: 100%;
+      min-height: 260px;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .fc-inner.flipped { transform: rotateY(180deg); }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(155deg, rgba(88, 28, 135, 0.5), rgba(24, 12, 48, 0.9));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .fc-back { transform: rotateY(180deg); }
+
+    .fc-kanji {
+      font-size: 50px;
+      font-weight: 800;
+      line-height: 1.2;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+      word-break: keep-all;
+    }
+
+    .fc-furi {
+      margin-top: 10px;
+      padding: 5px 14px;
+      border-radius: 99px;
+      background: rgba(139, 92, 246, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 14px;
+      color: var(--purple-light);
+    }
+
+    .fc-hint {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .fc-meaning {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+
+    .fc-example {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 6px;
+    }
+
+    .quiz-q {
+      text-align: center;
+      padding: 20px 12px;
+      border-radius: 20px;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid var(--border-glass);
+      margin-bottom: 14px;
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      padding: 14px 10px;
+      border-radius: 16px;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .opt-btn.correct {
+      background: rgba(45, 212, 191, 0.25);
+      border-color: var(--mint);
+      color: #ccfbf1;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(251, 113, 133, 0.22);
+      border-color: var(--danger);
+      color: #ffe4e6;
+    }
+
+    /* Bottom Glass Nav (GPU terkunci) */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translate3d(-50%, 0, 0);
+      will-change: transform;
+      width: calc(100% - 28px);
+      max-width: 452px;
+      height: var(--nav-height);
+      background: rgba(30, 16, 56, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(196, 165, 255, 0.24);
+      border-radius: 99px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 7px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      z-index: 60;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      border-radius: 99px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-item.active {
+      color: #fff;
+      background: rgba(139, 92, 246, 0.32);
+      border: 1px solid rgba(216, 180, 254, 0.35);
+    }
+
+    .nav-icon { font-size: 18px; line-height: 1; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-height) + 28px);
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      background: rgba(24, 12, 46, 0.96);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">⛩</div>
+        <div>
+          <div class="brand-title">DAP 漢字</div>
+          <div class="brand-sub" id="header-sub">JFT A1 (N5) • 152 Kosakata Kanji</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="btn-top-settings" title="Pengaturan">⚙️</button>
+    </header>
+
+    <div class="level-switch">
+      <button class="level-btn active" data-level="N5" id="lvl-n5">JFT A1 (N5)</button>
+      <button class="level-btn" data-level="N4" id="lvl-n4">JFT A2.1–A2.2 (N4)</button>
+    </div>
+
+    <!-- VIEW: BERANDA -->
+    <section class="view active" id="view-home">
+      <div class="glass-card hero-card">
+        <div class="hero-badge" id="hero-greeting">こんにちは！ JFT-Basic 合格</div>
+        <h2 class="hero-title">Selamat belajar, semangat terus!</h2>
+        <div class="hero-accent"></div>
+        <div class="hero-deco">✦</div>
+      </div>
+
+      <div class="glass-card progress-card">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 112 112">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#c4b5fd" />
+                <stop offset="100%" stop-color="#8b5cf6" />
+              </linearGradient>
+              <linearGradient id="runGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="50%" stop-color="#309df0" />
+                <stop offset="100%" stop-color="#c4b5fd" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="56" cy="56" r="46"></circle>
+            <circle class="ring-fg" id="ring-fg" cx="56" cy="56" r="46"></circle>
+            <circle class="ring-runner" id="ring-runner" cx="56" cy="56" r="46"></circle>
+          </svg>
+          <div class="ring-label">
+            <div class="ring-pct" id="home-pct">0%</div>
+            <div class="ring-sub">Progres</div>
+          </div>
+        </div>
+
+        <div class="stats-col">
+          <div class="stat-row">
+            <div class="stat-ico">🗂</div>
+            <div>
+              <div class="stat-name">Total Kosakata</div>
+              <div class="stat-val" id="home-total">152</div>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-ico">✓</div>
+            <div>
+              <div class="stat-name">Sudah Dipelajari</div>
+              <div class="stat-val" id="home-done">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-title">Mulai Belajar</div>
+        <button class="link-btn" id="btn-see-all">Lihat Semua ›</button>
+      </div>
+
+      <div class="glass-card action-card" id="card-open-quiz">
+        <div class="action-left">
+          <div class="action-ico">✏️</div>
+          <div>
+            <div class="action-title" id="quiz-card-title">Quiz JFT A1 (N5)</div>
+            <div class="action-desc">Latihan kata 2–3 kanji sesuai JFT A1–A2.2!</div>
+          </div>
+        </div>
+        <div class="circle-arrow">→</div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-title">Fitur Lainnya</div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="glass-card feature-card" id="card-open-fc">
+          <div class="feature-top">
+            <div class="action-ico">🃏</div>
+            <div class="circle-arrow">→</div>
+          </div>
+          <div>
+            <div class="action-title">Flashcard</div>
+            <div class="action-desc">Kartu bolak-balik 3D</div>
+          </div>
+        </div>
+
+        <div class="glass-card feature-card" id="card-open-stats">
+          <div class="feature-top">
+            <div class="action-ico">📊</div>
+            <div class="circle-arrow">→</div>
+          </div>
+          <div>
+            <div class="action-title">Statistik</div>
+            <div class="action-desc">Progres & akurasi quiz</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: MATERI -->
+    <section class="view" id="view-materi">
+      <input type="text" class="search-box" id="materi-search" placeholder="Cari kanji, bacaan, atau arti..." />
+      <div class="filter-row">
+        <button class="chip active" data-filter="all">Semua</button>
+        <button class="chip" data-filter="todo">Belum Hafal</button>
+        <button class="chip" data-filter="done">Sudah Hafal</button>
+      </div>
+      <div class="materi-list" id="materi-list"></div>
+    </section>
+
+    <!-- VIEW: STATISTIK -->
+    <section class="view" id="view-stats">
+      <h2 class="settings-title">Statistik Belajar</h2>
+      <p class="settings-sub">Pantau progres JFT A1 (N5), A2.1–A2.2 (N4), dan hasil latihan.</p>
+
+      <div class="kpi-grid">
+        <div class="glass-card kpi-box">
+          <div class="kpi-num" id="stat-total-learned">0</div>
+          <div class="kpi-lbl">Total Kanji Hafal</div>
+        </div>
+        <div class="glass-card kpi-box">
+          <div class="kpi-num" id="stat-acc">0%</div>
+          <div class="kpi-lbl">Akurasi Quiz</div>
+        </div>
+        <div class="glass-card kpi-box">
+          <div class="kpi-num" id="stat-today">0</div>
+          <div class="kpi-lbl">Hari Ini</div>
+        </div>
+        <div class="glass-card kpi-box">
+          <div class="kpi-num" id="stat-streak">0</div>
+          <div class="kpi-lbl">Streak (Hari)</div>
+        </div>
+      </div>
+
+      <div class="glass-card setting-card">
+        <div class="target-head">
+          <strong>JFT A1 (N5)</strong>
+          <span class="pill-badge" id="stat-n5-lbl">0 / 152</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="stat-n5-bar" style="width:0%"></div></div>
+      </div>
+
+      <div class="glass-card setting-card">
+        <div class="target-head">
+          <strong>JFT A2.1–A2.2 (N4)</strong>
+          <span class="pill-badge" id="stat-n4-lbl">0 / 289</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="stat-n4-bar" style="width:0%"></div></div>
+      </div>
+    </section>
+
+    <!-- VIEW: SETTINGS -->
+    <section class="view" id="view-settings">
+      <h2 class="settings-title">Profil & Pengaturan</h2>
+      <p class="settings-sub">Target Harian & Mode Offline</p>
+
+      <div class="glass-card setting-card">
+        <div class="target-head">
+          <strong>Target Belajar Harian</strong>
+          <span class="pill-badge" id="daily-pill">0 / 25 Kanji</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="daily-bar" style="width:0%"></div></div>
+        <div class="target-grid" id="target-grid">
+          <button class="target-btn" data-target="10">10 / hari</button>
+          <button class="target-btn" data-target="15">15 / hari</button>
+          <button class="target-btn" data-target="25">25 / hari</button>
+          <button class="target-btn" data-target="40">40 / hari</button>
+        </div>
+      </div>
+
+      <div class="glass-card setting-card">
+        <div class="toggle-row">
+          <div class="toggle-lbl">
+            <h4>Auto-Audio</h4>
+            <p>Putar suara pelafalan Jepang otomatis</p>
+          </div>
+          <div class="switch" id="sw-audio"></div>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle-lbl">
+            <h4>Tampilkan Furigana</h4>
+            <p>Hint cara baca di kartu, materi & quiz</p>
+          </div>
+          <div class="switch" id="sw-furigana"></div>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle-lbl">
+            <h4>Mode Offline</h4>
+            <p style="color: var(--mint);">Aktif • Berjalan penuh tanpa internet</p>
+          </div>
+          <span class="pill-badge mint">Siap</span>
+        </div>
+      </div>
+
+      <div class="glass-card setting-card">
+        <strong>Manajemen Data Offline</strong>
+        <p style="font-size:12px; color:var(--text-sub); margin:4px 0 0;">
+          Simpan backup JSON sebelum update file, lalu import kapan saja untuk mengembalikan progres.
+        </p>
+        <div class="btn-row">
+          <button class="btn-primary" id="btn-export-json">Export Backup</button>
+          <button class="btn-secondary" id="btn-import-json">Import Backup</button>
+        </div>
+        <input type="file" id="import-file-input" accept=".json" style="display:none" />
+        <button class="btn-danger" id="btn-reset-data">Reset Semua Progres</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- FLASHCARD MODAL -->
+  <div class="modal-overlay" id="modal-fc">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="fc-title">Flashcard</h3>
+        <button class="icon-btn" id="btn-close-fc">✕</button>
+      </div>
+      <div class="fc-scene">
+        <div class="fc-inner" id="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-kanji" id="fc-kanji">毎日</div>
+            <div class="fc-furi" id="fc-furi">まいにち</div>
+            <div class="fc-hint">Ketuk kartu untuk balik</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-kanji" id="fc-kanji-back" style="font-size:32px;">毎日</div>
+            <div class="fc-meaning" id="fc-meaning">Setiap hari</div>
+            <div class="fc-example" id="fc-read-back">まいにち</div>
+            <button class="mini-btn" id="btn-fc-audio" style="margin-top:12px; width:44px; height:44px;">🔊</button>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" id="btn-fc-next">Lewati →</button>
+        <button class="btn-primary" id="btn-fc-done">Sudah Hafal ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ MODAL -->
+  <div class="modal-overlay" id="modal-quiz">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="quiz-title">Quiz Kanji</h3>
+        <button class="icon-btn" id="btn-close-quiz">✕</button>
+      </div>
+      <div class="quiz-q">
+        <div class="fc-kanji" id="quiz-kanji">毎日</div>
+        <div class="fc-furi" id="quiz-furi" style="display:inline-block;">まいにち</div>
+      </div>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <button class="btn-primary" id="btn-quiz-next" style="width:100%; margin-top:14px; display:none;">
+        Soal Berikutnya →
+      </button>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="home">
+      <span class="nav-icon">🏠</span>
+      <span>Beranda</span>
+    </button>
+    <button class="nav-item" data-view="materi">
+      <span class="nav-icon">📖</span>
+      <span>Materi</span>
+    </button>
+    <button class="nav-item" data-view="stats">
+      <span class="nav-icon">📊</span>
+      <span>Statistik</span>
+    </button>
+    <button class="nav-item" data-view="settings">
+      <span class="nav-icon">👤</span>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const KANJI_DATA = {
+      N5: [["一人", "ひとり", "Satu orang / Sendirian"], ["二人", "ふたり", "Dua orang"], ["三人", "さんにん", "Tiga orang"], ["今日", "きょう", "Hari ini"], ["昨日", "きのう", "Kemarin"], ["明日", "あした", "Besok"], ["毎日", "まいにち", "Setiap hari"], ["毎週", "まいしゅう", "Setiap minggu"], ["毎月", "まいつき", "Setiap bulan"], ["毎年", "まいとし / まいねん", "Setiap tahun"], ["今月", "こんげつ", "Bulan ini"], ["来月", "らいげつ", "Bulan depan"], ["先月", "せんげつ", "Bulan lalu"], ["今年", "ことし", "Tahun ini"], ["来年", "らいねん", "Tahun depan"], ["去年", "きょねん", "Tahun lalu"], ["今週", "こんしゅう", "Minggu ini"], ["来週", "らいしゅう", "Minggu depan"], ["先週", "せんしゅう", "Minggu lalu"], ["午前", "ごぜん", "Pagi (AM)"], ["午後", "ごご", "Siang/Sore (PM)"], ["時間", "じかん", "Waktu / Jam"], ["一時", "いちじ", "Jam 1"], ["半日", "はんにち", "Setengah hari"], ["月曜日", "げつようび", "Hari Senin"], ["火曜日", "かようび", "Hari Selasa"], ["水曜日", "すいようび", "Hari Rabu"], ["木曜日", "もくようび", "Hari Kamis"], ["金曜日", "きんようび", "Hari Jumat"], ["土曜日", "どようび", "Hari Sabtu"], ["日曜日", "にちようび", "Hari Minggu"], ["何時", "なんじ", "Jam berapa"], ["何人", "なんにん", "Berapa orang"], ["百円", "ひゃくえん", "100 Yen"], ["千円", "せんえん", "1.000 Yen"], ["一万円", "いちまんえん", "10.000 Yen"], ["一日", "いちにち / ついたち", "Satu hari / Tgl 1"], ["二日", "ふつか", "Dua hari / Tgl 2"], ["三日", "みっか", "Tiga hari / Tgl 3"], ["十日", "とおか", "Sepuluh hari / Tgl 10"], ["二十日", "はつか", "Tgl 20"], ["日本", "にほん", "Jepang"], ["日本人", "にほんじん", "Orang Jepang"], ["日本語", "にほんご", "Bahasa Jepang"], ["外国", "がいこく", "Luar negeri"], ["外国人", "がいこくじん", "Orang asing"], ["中国", "ちゅうごく", "Tiongkok"], ["中国語", "ちゅうごくご", "Bahasa Mandarin"], ["英語", "えいご", "Bahasa Inggris"], ["先生", "せんせい", "Guru / Dokter"], ["学生", "がくせい", "Pelajar / Mahasiswa"], ["大学", "だいがく", "Universitas"], ["大学生", "だいがくせい", "Mahasiswa"], ["学校", "がっこう", "Sekolah"], ["高校", "こうこう", "SMA"], ["小学校", "しょうがっこう", "SD"], ["中学校", "ちゅうがっこう", "SMP"], ["会社", "かいしゃ", "Perusahaan"], ["会社員", "かいしゃいん", "Karyawan perusahaan"], ["友達", "ともだち", "Teman"], ["男の子", "おとこのこ", "Anak laki-laki"], ["女の子", "おんなのこ", "Anak perempuan"], ["大人", "おとな", "Orang dewasa"], ["子供", "こども", "Anak-anak"], ["父親", "ちちおや", "Ayah (kandung)"], ["母親", "ははおや", "Ibu (kandung)"], ["名前", "なまえ", "Nama"], ["誕生日", "たんじょうび", "Hari ulang tahun"], ["電車", "でんしゃ", "Kereta listrik"], ["自動車", "じどうしゃ", "Mobil"], ["自転車", "じてんしゃ", "Sepeda"], ["新幹線", "しんかんせん", "Shinkansen"], ["駅前", "えきまえ", "Depan stasiun"], ["出口", "でぐち", "Pintu keluar"], ["入口", "いりぐち", "Pintu masuk"], ["本屋", "ほんや", "Toko buku"], ["花屋", "はなや", "Toko bunga"], ["病院", "びょういん", "Rumah sakit"], ["銀行", "ぎんこう", "Bank"], ["公園", "こうえん", "Taman"], ["図書館", "としょかん", "Perpustakaan"], ["電話", "でんわ", "Telepon"], ["電気", "でんき", "Listrik / Lampu"], ["天井", "てんじょう", "Langit-langit"], ["天気", "てんき", "Cuaca"], ["大雨", "おおあめ", "Hujan deras"], ["山道", "やまみち", "Jalan gunung"], ["北口", "きたぐち", "Pintu utara"], ["南口", "みなみぐち", "Pintu selatan"], ["東口", "ひがしぐち", "Pintu timur"], ["西口", "にしぐち", "Pintu barat"], ["右手", "みぎて", "Tangan kanan"], ["左手", "ひだりて", "Tangan kiri"], ["中央", "ちゅうおう", "Pusat / Tengah"], ["上下", "じょうげ", "Atas dan bawah"], ["左右", "さゆう", "Kiri dan kanan"], ["ご飯", "ごはん", "Nasi / Makanan"], ["朝ご飯", "あさごはん", "Sarapan"], ["昼ご飯", "ひるごはん", "Makan siang"], ["晩ご飯", "ばんごはん", "Makan malam"], ["食べ物", "たべもの", "Makanan"], ["飲み物", "のみもの", "Minuman"], ["お茶", "おちゃ", "Teh"], ["牛肉", "ぎゅうにく", "Daging sapi"], ["豚肉", "ぶたにく", "Daging babi"], ["魚肉", "ぎょにく", "Daging ikan"], ["水着", "みずぎ", "Baju renang"], ["買い物", "かいもの", "Belanja"], ["休日", "きゅうじつ", "Hari libur"], ["休み", "やすみ", "Istirahat / Libur"], ["新聞", "しんぶん", "Koran"], ["本棚", "ほんだな", "Rak buku"], ["作文", "さくぶん", "Karangan"], ["会話", "かいわ", "Percakapan"], ["言葉", "ことば", "Kata / Bahasa"], ["大きい", "おおきい", "Besar"], ["小さい", "ちいさい", "Kecil"], ["長い", "ながい", "Panjang"], ["高い", "たかい", "Tinggi / Mahal"], ["安い", "やすい", "Murah"], ["新しい", "あたらしい", "Baru"], ["古い", "ふるい", "Lama / Tua"], ["白い", "しろい", "Putih"], ["多い", "おおい", "Banyak"], ["少ない", "すくない", "Sedikit"], ["食べる", "たべる", "Makan"], ["飲む", "のむ", "Minum"], ["見る", "みる", "Melihat"], ["聞く", "きく", "Mendengar / Bertanya"], ["読む", "よむ", "Membaca"], ["書く", "かく", "Menulis"], ["話す", "はなす", "Berbicara"], ["買う", "かう", "Membeli"], ["行く", "いく", "Pergi"], ["来る", "くる", "Datang"], ["帰る", "かえる", "Pulang"], ["会う", "あう", "Bertemu"], ["休む", "やすむ", "Beristirahat"], ["立つ", "たつ", "Berdiri"], ["入る", "はいる", "Masuk"], ["出る", "でる", "Keluar"], ["生まれる", "うまれる", "Lahir"], ["知る", "しる", "Tahu"], ["元気", "げんき", "Sehat / Bersemangat"], ["本当", "ほんとう", "Sungguh / Benar"], ["全部", "ぜんぶ", "Semuanya"], ["同じ", "おなじ", "Sama"], ["少し", "すこし", "Sedikit"], ["大変", "たいへん", "Berat / Sulit"], ["下手", "へた", "Tidak pandai"], ["上手", "じょうず", "Pandai / Mahir"], ["大好き", "だいすき", "Sangat suka"]],
+      N4: [["家族", "かぞく", "Keluarga"], ["両親", "りょうしん", "Orang tua"], ["兄弟", "きょうだい", "Saudara kandung"], ["姉妹", "しまい", "Saudara perempuan"], ["夫婦", "ふうふ", "Suami istri"], ["祖父", "そふ", "Kakek"], ["祖母", "そぼ", "Nenek"], ["住所", "じゅうしょ", "Alamat"], ["場所", "ばしょ", "Tempat"], ["近所", "きんじょ", "Lingkungan sekitar"], ["建物", "たてもの", "Bangunan"], ["台所", "だいどころ", "Dapur"], ["部屋", "へや", "Kamar"], ["玄関", "げんかん", "Pintu masuk rumah"], ["教室", "きょうしつ", "Ruang kelas"], ["会議室", "かいぎしつ", "Ruang rapat"], ["図書室", "としょしつ", "Ruang perpustakaan"], ["事務所", "じむしょ", "Kantor"], ["受付", "うけつけ", "Resepsionis"], ["駐車場", "ちゅうしゃじょう", "Tempat parkir"], ["郵便局", "ゆうびんきょく", "Kantor pos"], ["映画館", "えいがかん", "Bioskop"], ["美術館", "びじゅつかん", "Museum seni"], ["体育館", "たいいくかん", "Gedung olahraga"], ["大使館", "たいしかん", "Kedutaan besar"], ["旅館", "りょかん", "Penginapan tradisional"], ["食堂", "しょくどう", "Kantin / Rumah makan"], ["喫茶店", "きっさてん", "Kedai kopi / Kafe"], ["八百屋", "やおや", "Toko sayur"], ["肉屋", "にくや", "Toko daging"], ["魚屋", "さかなや", "Toko ikan"], ["薬局", "やっきょく", "Apotek"], ["市役所", "しやくしょ", "Balai kota"], ["警察", "けいさつ", "Polisi"], ["交番", "こうばん", "Pos polisi"], ["工場", "こうじょう", "Pabrik"], ["空港", "くうこう", "Bandara"], ["地下鉄", "ちかてつ", "Kereta bawah tanah"], ["飛行機", "ひこうき", "Pesawat terbang"], ["交通", "こうつう", "Lalu lintas"], ["横断歩道", "おうだんほどう", "Zebra cross"], ["交差点", "こうさてん", "Persimpangan"], ["信号", "しんごう", "Lampu lalu lintas"], ["地図", "ちず", "Peta"], ["切符", "きっぷ", "Tiket"], ["運賃", "うんちん", "Ongkos / Tarif"], ["終電", "しゅうでん", "Kereta terakhir"], ["急行", "きゅうこう", "Kereta ekspres"], ["特急", "とっきゅう", "Ekspres terbatas"], ["乗車券", "じょうしゃけん", "Tiket naik"], ["仕事", "しごと", "Pekerjaan"], ["社員", "しゃいん", "Karyawan"], ["店員", "てんいん", "Pegawai toko"], ["駅員", "えきいん", "Petugas stasiun"], ["運転手", "うんてんしゅ", "Sopir"], ["看護師", "かんごし", "Perawat"], ["医者", "いしゃ", "Dokter"], ["歌手", "かしゅ", "Penyanyi"], ["校長", "こうちょう", "Kepala sekolah"], ["社長", "しゃちょう", "Direktur perusahaan"], ["部長", "ぶちょう", "Manajer departemen"], ["課長", "かちょう", "Kepala bagian"], ["会議", "かいぎ", "Rapat"], ["残業", "ざんぎょう", "Lembur"], ["給料", "きゅうりょう", "Gaji"], ["アルバイト", "あるばいと", "Kerja paruh waktu"], ["経験", "けいけん", "Pengalaman"], ["予定", "よてい", "Rencana / Jadwal"], ["約束", "やくそく", "Janji"], ["準備", "じゅんび", "Persiapan"], ["確認", "かくにん", "Konfirmasi / Cek"], ["連絡", "れんらく", "Hubungi / Kontak"], ["相談", "そうだん", "Konsultasi / Diskusi"], ["説明", "せつめい", "Penjelasan"], ["紹介", "しょうかい", "Perkenalan"], ["案内", "あんない", "Panduan / Informasi"], ["予約", "よやく", "Reservasi / Pesan"], ["注文", "ちゅうもん", "Pesanan"], ["利用", "りよう", "Penggunaan"], ["使用", "しよう", "Pemakaian"], ["禁止", "きんし", "Dilarang"], ["注意", "ちゅうい", "Perhatian / Hati-hati"], ["危険", "きけん", "Berbahaya"], ["安全", "あんぜん", "Aman"], ["故障", "こしょう", "Rusak / Gangguan"], ["修理", "しゅうり", "Perbaikan"], ["掃除", "そうじ", "Membersihkan"], ["洗濯", "せんたく", "Mencuci pakaian"], ["料理", "りょうり", "Masakan"], ["食事", "しょくじ", "Makan bersama"], ["弁当", "べんとう", "Bekal makan"], ["野菜", "やさい", "Sayuran"], ["果物", "くだもの", "Buah-buahan"], ["砂糖", "さとう", "Gula"], ["醤油", "しょうゆ", "Kecap asin"], ["牛丼", "ぎゅうどん", "Gyudon (nasi sapi)"], ["定食", "ていしょく", "Paket makanan"], ["味", "あじ", "Rasa"], ["調味料", "ちょうみりょう", "Bumbu masak"], ["病気", "びょうき", "Penyakit / Sakit"], ["風邪", "かぜ", "Masuk angin / Flu"], ["発熱", "はつねつ", "Demam"], ["頭痛", "ずつう", "Sakit kepala"], ["腹痛", "ふくつう", "Sakit perut"], ["歯痛", "しつう", "Sakit gigi"], ["具合", "ぐあい", "Kondisi badan"], ["健康", "けんこう", "Kesehatan"], ["運動", "うんどう", "Olahraga"], ["薬", "くすり", "Obat"], ["体温", "たいおん", "Suhu tubuh"], ["入院", "にゅういん", "Rawat inap"], ["退院", "たいいん", "Keluar rumah sakit"], ["救急車", "きゅうきゅうしゃ", "Ambulans"], ["気持ち", "きもち", "Perasaan"], ["気分", "きぶん", "Suasana hati"], ["安心", "あんしん", "Lega / Tenang"], ["心配", "しんぱい", "Khawatir"], ["残念", "ざんねん", "Sayang sekali"], ["無理", "むり", "Tidak mungkin / Paksa"], ["自由", "じゆう", "Bebas"], ["便利", "べんり", "Praktis / Nyaman"], ["不便", "ふべん", "Tidak praktis"], ["大切", "たいせつ", "Penting / Berharga"], ["必要", "ひつよう", "Perlu / Dibutuhkan"], ["特別", "とくべつ", "Spesial / Khusus"], ["丁寧", "ていねい", "Sopan / Rapi"], ["親切", "しんせつ", "Ramah / Baik hati"], ["真面目", "まじめ", "Serius / Rajin"], ["熱心", "ねっしん", "Tekun / Antusias"], ["複雑", "ふくざつ", "Rumit"], ["簡単", "かんたん", "Mudah / Sederhana"], ["有名", "ゆうめい", "Terkenal"], ["静か", "しずか", "Tenang / Sepi"], ["勉強", "べんきょう", "Belajar"], ["練習", "れんしゅう", "Latihan"], ["復習", "ふくしゅう", "Mengulang pelajaran"], ["予習", "よしゅう", "Belajar sebelumnya"], ["宿題", "しゅくだい", "PR (Tugas rumah)"], ["試験", "しけん", "Ujian"], ["合格", "ごうかく", "Lulus"], ["不合格", "ふごうかく", "Tidak lulus"], ["問題", "もんだい", "Soal / Masalah"], ["質問", "しつもん", "Pertanyaan"], ["答え", "こたえ", "Jawaban"], ["意味", "いみ", "Arti / Makna"], ["発音", "はつおん", "Pelafalan"], ["文法", "ぶんぽう", "Tata bahasa"], ["漢字", "かんじ", "Kanji"], ["辞書", "じしょ", "Kamus"], ["日記", "にっき", "Buku harian"], ["手紙", "てがみ", "Surat"], ["切手", "きって", "Prangko"], ["葉書", "はがき", "Kartu pos"], ["封筒", "ふうとう", "Amplop"], ["荷物", "にもつ", "Barang bawaan"], ["国際", "こくさい", "Internasional"], ["世界", "せかい", "Dunia"], ["文化", "ぶんか", "Budaya"], ["習慣", "しゅうかん", "Kebiasaan"], ["趣味", "しゅみ", "Hobi"], ["音楽", "おんがく", "Musik"], ["映画", "えいが", "Film"], ["写真", "しゃしん", "Foto"], ["旅行", "りょこう", "Perjalanan / Wisata"], ["お土産", "おみやげ", "Oleh-oleh"], ["観光", "かんこう", "Pariwisata"], ["季節", "きせつ", "Musim"], ["春休み", "はるやすみ", "Libur musim semi"], ["夏休み", "なつやすみ", "Libur musim panas"], ["冬休み", "ふゆやすみ", "Libur musim dingin"], ["今朝", "けさ", "Tadi pagi"], ["今晩", "こんばん", "Malam ini"], ["夕方", "ゆうがた", "Sore hari"], ["夜中", "よなか", "Tengah malam"], ["週末", "しゅうまつ", "Akhir pekan"], ["平日", "へいじつ", "Hari kerja"], ["祝日", "しゅくじつ", "Hari libur nasional"], ["最近", "さいきん", "Akhir-akhir ini"], ["最初", "さいしょ", "Pertama / Awal"], ["最後", "さいご", "Terakhir"], ["将来", "しょうらい", "Masa depan"], ["以前", "いぜん", "Sebelumnya"], ["途中", "とちゅう", "Di tengah jalan"], ["出発", "しゅっぱつ", "Berangkat"], ["到着", "とうちゃく", "Tiba / Sampai"], ["出発日", "しゅっぱつび", "Tanggal berangkat"], ["電話番号", "でんわばんごう", "Nomor telepon"], ["郵便番号", "ゆうびんばんごう", "Kode pos"], ["生年月日", "せいねんがっぴ", "Tanggal lahir"], ["免許証", "めんきょしょう", "SIM / Lisensi"], ["在留資格", "ざいりゅうしかく", "Status izin tinggal"], ["市町村", "しちょうそん", "Kota / Desa"], ["都道府県", "とどうふけん", "Prefektur di Jepang"], ["現金", "げんきん", "Uang tunai"], ["小銭", "こぜに", "Uang receh"], ["お釣り", "おつり", "Uang kembalian"], ["割引", "わりびき", "Diskon"], ["半額", "はんがく", "Setengah harga"], ["無料", "むりょう", "Gratis"], ["有料", "ゆうりょう", "Berbayar"], ["料金", "りょうきん", "Biaya / Tarif"], ["消費税", "しょうひぜい", "Pajak konsumsi"], ["会計", "かいけい", "Pembayaran / Kasir"], ["値段", "ねだん", "Harga"], ["生活", "せいかつ", "Kehidupan sehari-hari"], ["家賃", "やちん", "Biaya sewa rumah"], ["水道", "すいどう", "Saluran air"], ["冷房", "れいぼう", "AC pendingin"], ["暖房", "だんぼう", "Pemanas ruangan"], ["非常口", "ひじょうぐち", "Pintu darurat"], ["禁煙", "きんえん", "Dilarang merokok"], ["喫煙所", "きつえんじょ", "Area merokok"], ["自動販売機", "じどうはんばいき", "Mesin penjual otomatis"], ["営業時間", "えいぎょうじかん", "Jam buka / operasional"], ["定休日", "ていきゅうび", "Hari libur rutin"], ["受付時間", "うけつけじかん", "Jam penerimaan"], ["整理券", "せいりけん", "Tiket antrean"], ["案内所", "あんないじょ", "Pusat informasi"], ["動く", "うごく", "Bergerak"], ["運ぶ", "はこぶ", "Mengangkut"], ["集まる", "あつまる", "Berkumpul"], ["集める", "あつめる", "Mengumpulkan"], ["決める", "きめる", "Memutuskan"], ["決まる", "きまる", "Diputuskan"], ["調べる", "しらべる", "Memeriksa / Mencari tahu"], ["探す", "さがす", "Mencari"], ["見つかる", "みつかる", "Ditemukan"], ["見つける", "みつける", "Menemukan"], ["続ける", "つづける", "Melanjutkan"], ["続く", "つづく", "Berlanjut"], ["変える", "かえる", "Mengubah"], ["変わる", "かわる", "Berubah"], ["比べる", "くらべる", "Membandingkan"], ["選ぶ", "えらぶ", "Memilih"], ["残る", "のこる", "Tersisa"], ["残す", "のこす", "Menyisakan"], ["間に合う", "まにあう", "Sempat / Tepat waktu"], ["遅れる", "おくれる", "Terlambat"], ["慌てる", "あわてる", "Panik / Terburu-buru"], ["片付ける", "かたづける", "Membereskan"], ["取り替える", "とりかえる", "Mengganti"], ["引っ越し", "ひっこし", "Pindah rumah"], ["お祭り", "おまつり", "Festival"], ["着物", "きもの", "Kimono"], ["花火", "はなび", "Kembang api"], ["動物園", "どうぶつえん", "Kebun binatang"], ["水族館", "すいぞくかん", "Akuarium"], ["神社", "じんじゃ", "Kuil Shinto"], ["お寺", "おてら", "Kuil Buddha"], ["台風", "たいふう", "Topan"], ["地震", "じしん", "Gempa bumi"], ["火事", "かじ", "Kebakaran"], ["事故", "じこ", "Kecelakaan"], ["自然", "しぜん", "Alam"], ["景色", "けしき", "Pemandangan"], ["空気", "くうき", "Udara"], ["気温", "きおん", "Suhu udara"], ["晴れ", "はれ", "Cerah"], ["曇り", "くもり", "Berawan"], ["予報", "よほう", "Prakiraan (cuaca)"], ["関係", "かんけい", "Hubungan"], ["原因", "げんいん", "Penyebab"], ["結果", "けっか", "Hasil"], ["理由", "りゆう", "Alasan"], ["方法", "ほうほう", "Cara / Metode"], ["場合", "ばあい", "Situasi / Kasus"], ["以上", "いじょう", "Lebih dari / Sekian"], ["以下", "いか", "Kurang dari"], ["以外", "いがい", "Selain"], ["以内", "いない", "Dalam batas"], ["反対", "はんたい", "Lawan / Menolak"], ["賛成", "さんせい", "Setuju"], ["成功", "せいこう", "Berhasil"], ["失敗", "しっぱい", "Gagal"], ["競争", "きょうそう", "Persaingan"], ["戦争", "せんそう", "Perang"], ["平和", "へいわ", "Damai"], ["人口", "じんこう", "Populasi"], ["輸出", "ゆしゅつ", "Ekspor"], ["輸入", "ゆにゅう", "Impor"], ["生産", "せいさん", "Produksi"], ["産業", "さんぎょう", "Industri"], ["社会", "しゃかい", "Masyarakat"], ["政治", "せいじ", "Politik"], ["経済", "けいざい", "Ekonomi"], ["歴史", "れきし", "Sejarah"], ["科学", "かがく", "Sains / Ilmu"], ["医学", "いがく", "Kedokteran"], ["技術", "ぎじゅつ", "Teknologi / Teknik"]]
+    };
+
+    const STORAGE_KEY = "dap_kanji_jft_state_v1";
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+
+    const defaultState = {
+      level: "N5",
+      learned: [],
+      dailyTarget: 25,
+      todayCount: 0,
+      todayDate: todayStr(),
+      streak: 1,
+      lastStudyDate: "",
+      autoAudio: false,
+      showFurigana: true,
+      quizCorrect: 0,
+      quizTotal: 0
+    };
+
+    let state = loadState();
+    let currentFilter = "all";
+    let fcIndex = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        const merged = { ...defaultState, ...parsed };
+        if (!Array.isArray(merged.learned)) merged.learned = [];
+        if (merged.todayDate !== todayStr()) {
+          merged.todayDate = todayStr();
+          merged.todayCount = 0;
+        }
+        return merged;
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    async function speakJP(text) {
+      try {
+        const TTS = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech;
+        if (TTS) {
+          await TTS.stop().catch(() => {});
+          await TTS.speak({
+            text: text,
+            lang: "ja-JP",
+            rate: 0.85,
+            pitch: 1.0,
+            volume: 1.0,
+            category: "ambient"
+          });
+          return;
+        }
+      } catch (err) {
+        console.warn("Capacitor TTS error:", err);
+      }
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "ja-JP";
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      } else {
+        showToast("TTS tidak didukung di perangkat ini");
+      }
+    }
+
+    function fitKanjiSize(el, word) {
+      const len = word.length;
+      if (len <= 2) el.style.fontSize = "52px";
+      else if (len === 3) el.style.fontSize = "42px";
+      else if (len === 4) el.style.fontSize = "34px";
+      else el.style.fontSize = "28px";
+    }
+
+    function kanjiId(lvl, ch) {
+      return `${lvl}:${ch}`;
+    }
+
+    function isLearned(lvl, ch) {
+      return state.learned.includes(kanjiId(lvl, ch));
+    }
+
+    function toggleLearned(lvl, ch, forceVal) {
+      const id = kanjiId(lvl, ch);
+      const exists = state.learned.includes(id);
+      const shouldAdd = forceVal !== undefined ? forceVal : !exists;
+
+      if (shouldAdd && !exists) {
+        state.learned.push(id);
+        state.todayDate = todayStr();
+        state.todayCount += 1;
+        updateStreak();
+      } else if (!shouldAdd && exists) {
+        state.learned = state.learned.filter(x => x !== id);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function updateStreak() {
+      const t = todayStr();
+      if (state.lastStudyDate === t) return;
+      const y = new Date();
+      y.setDate(y.getDate() - 1);
+      const yStr = y.toISOString().slice(0, 10);
+      state.streak = state.lastStudyDate === yStr ? (state.streak || 0) + 1 : 1;
+      state.lastStudyDate = t;
+    }
+
+    function switchView(name) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`view-${name}`).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === name);
+      });
+      if (name === "materi") renderMateri();
+      if (name === "stats") renderStats();
+      if (name === "settings") renderSettings();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+    document.getElementById("btn-top-settings").addEventListener("click", () => switchView("settings"));
+    document.getElementById("btn-see-all").addEventListener("click", () => switchView("materi"));
+    document.getElementById("card-open-stats").addEventListener("click", () => switchView("stats"));
+
+    function setLevel(lvl) {
+      state.level = lvl;
+      saveState();
+      document.getElementById("lvl-n5").classList.toggle("active", lvl === "N5");
+      document.getElementById("lvl-n4").classList.toggle("active", lvl === "N4");
+      renderAll();
+    }
+
+    document.getElementById("lvl-n5").addEventListener("click", () => setLevel("N5"));
+    document.getElementById("lvl-n4").addEventListener("click", () => setLevel("N4"));
+
+    function renderHome() {
+      const hour = new Date().getHours();
+      let greet = "こんばんは！";
+      if (hour >= 6 && hour < 11) {
+        greet = "おはようございます！";
+      } else if (hour >= 11 && hour < 17) {
+        greet = "こんにちは！";
+      }
+      const greetEl = document.getElementById("hero-greeting");
+      if (greetEl) greetEl.textContent = `${greet} JFT-Basic 合格`;
+
+      const list = KANJI_DATA[state.level];
+      const total = list.length;
+      const done = list.filter(k => isLearned(state.level, k[0])).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const label = state.level === "N5" ? "JFT A1 (N5)" : "JFT A2.1–A2.2 (N4)";
+
+      document.getElementById("header-sub").textContent = `${label} • ${total} Kosakata Kanji`;
+      document.getElementById("quiz-card-title").textContent = `Quiz ${label}`;
+      document.getElementById("home-pct").textContent = `${pct}%`;
+      document.getElementById("home-total").textContent = total;
+      document.getElementById("home-done").textContent = done;
+
+      const circ = 2 * Math.PI * 46;
+      const arcLen = (pct / 100) * circ;
+      const fg = document.getElementById("ring-fg");
+      const runner = document.getElementById("ring-runner");
+
+      fg.style.strokeDasharray = circ;
+      fg.style.transition = "none";
+      fg.style.strokeDashoffset = circ;
+
+      if (runner) {
+        if (pct <= 0) {
+          runner.style.display = "none";
+        } else {
+          runner.style.display = "block";
+          const streak = Math.min(34, Math.max(14, arcLen * 0.25));
+          const endOffset = -Math.max(0, arcLen - streak);
+          runner.style.strokeDasharray = `${streak.toFixed(1)} ${(circ + 40).toFixed(1)}`;
+          runner.style.setProperty("--run-start", `${streak.toFixed(1)}px`);
+          runner.style.setProperty("--run-end", `${endOffset.toFixed(1)}px`);
+          runner.style.animation = "none";
+          void runner.offsetWidth;
+          runner.style.animation = "lazyRunOneWay 3.8s cubic-bezier(0.35, 0.05, 0.25, 1) infinite";
+        }
+      }
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          fg.style.transition = "stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1)";
+          fg.style.strokeDashoffset = circ - arcLen;
+        });
+      });
+    }
+
+    function renderMateri() {
+      const q = document.getElementById("materi-search").value.trim().toLowerCase();
+      const list = KANJI_DATA[state.level];
+      const wrap = document.getElementById("materi-list");
+      const frag = document.createDocumentFragment();
+
+      list.forEach(([ch, read, mean]) => {
+        const done = isLearned(state.level, ch);
+        if (currentFilter === "done" && !done) return;
+        if (currentFilter === "todo" && done) return;
+        if (q && !(ch.includes(q) || read.toLowerCase().includes(q) || mean.toLowerCase().includes(q))) return;
+
+        const card = document.createElement("div");
+        card.className = "materi-card";
+
+        const subText = state.showFurigana ? `${read}` : "Klik speaker untuk mendengar";
+        const longCls = ch.length >= 4 ? " long" : "";
+        card.innerHTML = `
+          <div class="materi-kanji${longCls}">${ch}</div>
+          <div class="materi-info">
+            <h4>${mean}</h4>
+            <p>${subText}</p>
+          </div>
+          <div class="materi-actions">
+            <button class="mini-btn btn-snd" title="Suara">🔊</button>
+            <button class="mini-btn btn-chk ${done ? "done" : ""}" title="Tandai">${done ? "✓" : "○"}</button>
+          </div>
+        `;
+        card.querySelector(".btn-snd").addEventListener("click", () => speakJP(ch));
+        card.querySelector(".btn-chk").addEventListener("click", () => toggleLearned(state.level, ch));
+        frag.appendChild(card);
+      });
+
+      wrap.innerHTML = "";
+      if (!frag.childNodes.length) {
+        wrap.innerHTML = `<div class="glass-card" style="text-align:center;color:var(--text-sub)">Tidak ada kosakata yang cocok.</div>`;
+      } else {
+        wrap.appendChild(frag);
+      }
+    }
+
+    document.getElementById("materi-search").addEventListener("input", renderMateri);
+    document.querySelectorAll(".chip").forEach(c => {
+      c.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
+        c.classList.add("active");
+        currentFilter = c.dataset.filter;
+        renderMateri();
+      });
+    });
+
+    function renderStats() {
+      const n5Total = KANJI_DATA.N5.length;
+      const n4Total = KANJI_DATA.N4.length;
+      const n5Done = KANJI_DATA.N5.filter(k => isLearned("N5", k[0])).length;
+      const n4Done = KANJI_DATA.N4.filter(k => isLearned("N4", k[0])).length;
+      const acc = state.quizTotal ? Math.round((state.quizCorrect / state.quizTotal) * 100) : 0;
+
+      document.getElementById("stat-total-learned").textContent = n5Done + n4Done;
+      document.getElementById("stat-acc").textContent = `${acc}%`;
+      document.getElementById("stat-today").textContent = state.todayCount || 0;
+      document.getElementById("stat-streak").textContent = state.streak || 0;
+
+      document.getElementById("stat-n5-lbl").textContent = `${n5Done} / ${n5Total}`;
+      document.getElementById("stat-n5-bar").style.width = `${n5Total ? (n5Done / n5Total) * 100 : 0}%`;
+
+      document.getElementById("stat-n4-lbl").textContent = `${n4Done} / ${n4Total}`;
+      document.getElementById("stat-n4-bar").style.width = `${n4Total ? (n4Done / n4Total) * 100 : 0}%`;
+    }
+
+    function renderSettings() {
+      const t = state.dailyTarget || 25;
+      const c = state.todayCount || 0;
+      document.getElementById("daily-pill").textContent = `${c} / ${t} Kanji`;
+      document.getElementById("daily-bar").style.width = `${Math.min(100, (c / t) * 100)}%`;
+
+      document.querySelectorAll(".target-btn").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.target) === t);
+      });
+
+      document.getElementById("sw-audio").classList.toggle("on", !!state.autoAudio);
+      document.getElementById("sw-furigana").classList.toggle("on", !!state.showFurigana);
+    }
+
+    document.querySelectorAll(".target-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        state.dailyTarget = Number(b.dataset.target);
+        saveState();
+        renderSettings();
+        showToast(`Target harian: ${state.dailyTarget} kanji`);
+      });
+    });
+
+    document.getElementById("sw-audio").addEventListener("click", () => {
+      state.autoAudio = !state.autoAudio;
+      saveState();
+      renderSettings();
+    });
+
+    document.getElementById("sw-furigana").addEventListener("click", () => {
+      state.showFurigana = !state.showFurigana;
+      saveState();
+      renderSettings();
+      renderMateri();
+    });
+
+    // EXPORT JSON
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `dap-kanji-backup-${todayStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON diunduh");
+    });
+
+    // IMPORT JSON
+    const importInput = document.getElementById("import-file-input");
+    document.getElementById("btn-import-json").addEventListener("click", () => importInput.click());
+    importInput.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (typeof data !== "object" || data === null) throw new Error("Invalid");
+          state = { ...defaultState, ...data };
+          if (!Array.isArray(state.learned)) state.learned = [];
+          saveState();
+          setLevel(state.level || "N5");
+          showToast("Backup JSON berhasil di-import!");
+        } catch (err) {
+          showToast("File JSON tidak valid");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    });
+
+    // RESET DATA
+    document.getElementById("btn-reset-data").addEventListener("click", () => {
+      if (confirm("Reset semua progres belajar?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        state = { ...defaultState, todayDate: todayStr(), learned: [] };
+        saveState();
+        renderAll();
+        showToast("Data berhasil direset");
+      }
+    });
+
+    // FLASHCARD
+    const modalFc = document.getElementById("modal-fc");
+    const fcInner = document.getElementById("fc-inner");
+
+    function openFlashcard() {
+      const list = KANJI_DATA[state.level];
+      const nextIdx = list.findIndex(k => !isLearned(state.level, k[0]));
+      fcIndex = nextIdx >= 0 ? nextIdx : 0;
+      renderFlashcard();
+      modalFc.classList.add("open");
+    }
+
+    function renderFlashcard() {
+      const list = KANJI_DATA[state.level];
+      const [ch, read, mean] = list[fcIndex % list.length];
+      fcInner.classList.remove("flipped");
+      document.getElementById("fc-title").textContent = `Flashcard ${state.level} (${(fcIndex % list.length) + 1}/${list.length})`;
+      const fcKanji = document.getElementById("fc-kanji");
+      fcKanji.textContent = ch;
+      fitKanjiSize(fcKanji, ch);
+      document.getElementById("fc-kanji-back").textContent = ch;
+      document.getElementById("fc-furi").textContent = read;
+      document.getElementById("fc-furi").style.display = state.showFurigana ? "inline-block" : "none";
+      document.getElementById("fc-meaning").textContent = mean;
+      document.getElementById("fc-read-back").textContent = read;
+      if (state.autoAudio) speakJP(ch);
+    }
+
+    fcInner.addEventListener("click", () => fcInner.classList.toggle("flipped"));
+    document.getElementById("btn-fc-audio").addEventListener("click", (e) => {
+      e.stopPropagation();
+      speakJP(KANJI_DATA[state.level][fcIndex % KANJI_DATA[state.level].length][0]);
+    });
+    document.getElementById("btn-fc-next").addEventListener("click", () => {
+      fcIndex += 1;
+      renderFlashcard();
+    });
+    document.getElementById("btn-fc-done").addEventListener("click", () => {
+      const item = KANJI_DATA[state.level][fcIndex % KANJI_DATA[state.level].length];
+      toggleLearned(state.level, item[0], true);
+      showToast(`"${item[0]}" ditandai hafal!`);
+      fcIndex += 1;
+      renderFlashcard();
+    });
+    document.getElementById("card-open-fc").addEventListener("click", openFlashcard);
+    document.getElementById("btn-close-fc").addEventListener("click", () => modalFc.classList.remove("open"));
+
+    // QUIZ
+    const modalQuiz = document.getElementById("modal-quiz");
+
+    function loadQuizQuestion() {
+      const list = KANJI_DATA[state.level];
+      const correct = list[Math.floor(Math.random() * list.length)];
+      const opts = [correct];
+      while (opts.length < 4) {
+        const cand = list[Math.floor(Math.random() * list.length)];
+        if (!opts.some(o => o[2] === cand[2])) opts.push(cand);
+      }
+      opts.sort(() => Math.random() - 0.5);
+
+      document.getElementById("quiz-title").textContent = `Quiz JFT ${state.level}`;
+      const qk = document.getElementById("quiz-kanji");
+      qk.textContent = correct[0];
+      fitKanjiSize(qk, correct[0]);
+      const furi = document.getElementById("quiz-furi");
+      furi.textContent = correct[1];
+      furi.style.display = state.showFurigana ? "inline-block" : "none";
+      document.getElementById("btn-quiz-next").style.display = "none";
+
+      const wrap = document.getElementById("quiz-opts");
+      wrap.innerHTML = "";
+      opts.forEach(o => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = o[2];
+        btn.addEventListener("click", () => {
+          if (wrap.dataset.locked === "1") return;
+          wrap.dataset.locked = "1";
+          state.quizTotal += 1;
+          if (o[0] === correct[0]) {
+            btn.classList.add("correct");
+            state.quizCorrect += 1;
+            toggleLearned(state.level, correct[0], true);
+            showToast("Benar! 🎉");
+          } else {
+            btn.classList.add("wrong");
+            Array.from(wrap.children).forEach(b => {
+              if (b.textContent === correct[2]) b.classList.add("correct");
+            });
+            showToast(`Kurang tepat: ${correct[2]}`);
+          }
+          saveState();
+          document.getElementById("btn-quiz-next").style.display = "block";
+        });
+        wrap.appendChild(btn);
+      });
+      wrap.dataset.locked = "0";
+      if (state.autoAudio) speakJP(correct[0]);
+    }
+
+    document.getElementById("card-open-quiz").addEventListener("click", () => {
+      loadQuizQuestion();
+      modalQuiz.classList.add("open");
+    });
+    document.getElementById("btn-quiz-next").addEventListener("click", loadQuizQuestion);
+    document.getElementById("btn-close-quiz").addEventListener("click", () => modalQuiz.classList.remove("open"));
+
+    function renderAll() {
+      renderHome();
+      renderMateri();
+      renderStats();
+      renderSettings();
+    }
+
+    setLevel(state.level || "N5");
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
