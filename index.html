@@ -3,11 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#0e061d" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <link rel="apple-touch-icon" href="icon.svg" />
-  <title>DAP 漢字 v6 — Belajar Kanji JFT A1–A2.2</title>
+  <meta name="theme-color" content="#0e061d" />
+  <title>DAP 漢字 v10 — Belajar Kanji JFT A1–A2.2</title>
   <style>
     :root {
       --bg-base: #0e061d;
@@ -208,6 +205,182 @@
       pointer-events: none;
     }
 
+    /* Sembunyikan tombol pill di Beranda karena pindah level pakai slide kartu */
+    body.view-home-active .level-switch {
+      display: none;
+    }
+
+    /* --- iOS WALLET / VERTICAL SLIDE CARD STACK --- */
+    .wallet-stack {
+      position: relative;
+      height: 198px;
+      margin: 4px 0 18px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none; /* wajib none agar slide atas/bawah tidak dibajak scroll halaman */
+    }
+
+    .wallet-card {
+      position: absolute;
+      inset: 0;
+      height: 172px;
+      border-radius: 24px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      cursor: grab;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transform-origin: center top;
+      will-change: transform, opacity;
+      transition:
+        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.42s ease;
+    }
+
+    .wallet-card.is-dragging {
+      transition: none !important;
+      cursor: grabbing;
+    }
+
+    .wallet-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 48%),
+        linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 45%);
+    }
+
+    .wallet-card.card-n5 {
+      background:
+        radial-gradient(circle at 18% 92%, rgba(48, 157, 240, 0.34) 0%, rgba(48, 157, 240, 0) 56%),
+        radial-gradient(circle at 86% 24%, rgba(139, 92, 246, 0.42) 0%, rgba(139, 92, 246, 0) 55%),
+        linear-gradient(145deg, #1b1033 0%, #0d0818 55%, #190e2e 100%);
+    }
+
+    .wallet-card.card-n4 {
+      background:
+        radial-gradient(circle at 18% 88%, rgba(45, 212, 191, 0.28) 0%, rgba(45, 212, 191, 0) 54%),
+        radial-gradient(circle at 84% 20%, rgba(196, 181, 253, 0.3) 0%, rgba(196, 181, 253, 0) 52%),
+        linear-gradient(145deg, #111c29 0%, #0b0e18 55%, #1f1233 100%);
+    }
+
+    .wallet-card.is-front {
+      z-index: 3;
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .wallet-card.is-back {
+      z-index: 2;
+      opacity: 0.78;
+      transform: translate3d(0, 26px, 0) scale(0.935);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .wc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wc-brand {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+
+    .wc-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .wc-mid {
+      position: relative;
+      z-index: 1;
+    }
+
+    .wc-greeting {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(216, 180, 254, 0.9);
+      margin-bottom: 3px;
+    }
+
+    .wc-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    .wc-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wc-metric {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.05;
+      color: #fff;
+    }
+
+    .wc-metric-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.62);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .wc-switch-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.74);
+      letter-spacing: 0.4px;
+    }
+
+    .wallet-hint-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: -6px 0 14px;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .wallet-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.22);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease;
+    }
+
+    .wallet-dot.active {
+      width: 18px;
+      background: linear-gradient(90deg, var(--purple-light), var(--aqua));
+    }
+
     .progress-card {
       display: flex;
       align-items: center;
@@ -245,48 +418,12 @@
       filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.35));
     }
 
-    .ring-runner {
-      fill: none;
-      stroke: url(#runGrad);
-      stroke-width: 10;
-      stroke-linecap: round;
-      opacity: 0;
-      --run-start: 28px;
-      --run-end: -200px;
-      stroke-dasharray: 28 320;
-      stroke-dashoffset: var(--run-start);
+    .ring-led-canvas {
+      position: absolute;
+      inset: 0;
+      width: 112px;
+      height: 112px;
       pointer-events: none;
-      animation: lazyRunOneWay 3.8s cubic-bezier(0.35, 0.05, 0.25, 1) infinite;
-      filter: drop-shadow(0 0 8px rgba(48, 157, 240, 0.95));
-    }
-
-    @keyframes lazyRunOneWay {
-      0% {
-        stroke-dashoffset: var(--run-start);
-        opacity: 0;
-        filter: drop-shadow(0 0 4px rgba(196, 181, 253, 0.6));
-      }
-      10% {
-        opacity: 1;
-        filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.9));
-      }
-      35% {
-        opacity: 1;
-        filter: drop-shadow(0 0 11px rgba(48, 157, 240, 0.95));
-      }
-      55% {
-        stroke-dashoffset: var(--run-end);
-        opacity: 0.95;
-        filter: drop-shadow(0 0 10px rgba(196, 181, 253, 0.95));
-      }
-      65% {
-        stroke-dashoffset: var(--run-end);
-        opacity: 0;
-      }
-      100% {
-        stroke-dashoffset: var(--run-end);
-        opacity: 0;
-      }
     }
 
     .ring-label {
@@ -1005,11 +1142,47 @@
 
     <!-- VIEW: BERANDA -->
     <section class="view active" id="view-home">
-      <div class="glass-card hero-card">
-        <div class="hero-badge" id="hero-greeting">こんにちは！ JFT-Basic 合格</div>
-        <h2 class="hero-title">Selamat belajar, semangat terus!</h2>
-        <div class="hero-accent"></div>
-        <div class="hero-deco">✦</div>
+      <div class="wallet-stack" id="wallet-stack" aria-label="Geser atas atau bawah untuk ganti level">
+        <div class="wallet-card card-n5 is-front" id="wcard-n5" data-level="N5">
+          <div class="wc-top">
+            <div class="wc-brand">JFT A1</div>
+            <div class="wc-tag">Level N5</div>
+          </div>
+          <div class="wc-mid">
+            <div class="wc-greeting" id="wc-greeting-n5">こんにちは！ JFT-Basic 合格</div>
+            <div class="wc-code">DAP •••• KANJI A1</div>
+          </div>
+          <div class="wc-bottom">
+            <div>
+              <div class="wc-metric" id="wc-metric-n5">0 / 152</div>
+              <div class="wc-metric-sub" id="wc-sub-n5">0% sudah hafal</div>
+            </div>
+            <div class="wc-switch-hint" id="wc-hint-n5">N5</div>
+          </div>
+        </div>
+
+        <div class="wallet-card card-n4 is-back" id="wcard-n4" data-level="N4">
+          <div class="wc-top">
+            <div class="wc-brand">JFT A2.1–A2.2</div>
+            <div class="wc-tag">Level N4</div>
+          </div>
+          <div class="wc-mid">
+            <div class="wc-greeting" id="wc-greeting-n4">こんにちは！ JFT-Basic 合格</div>
+            <div class="wc-code">DAP •••• KANJI A2</div>
+          </div>
+          <div class="wc-bottom">
+            <div>
+              <div class="wc-metric" id="wc-metric-n4">0 / 289</div>
+              <div class="wc-metric-sub" id="wc-sub-n4">0% sudah hafal</div>
+            </div>
+            <div class="wc-switch-hint" id="wc-hint-n4">SLIDE ↕ N4</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wallet-hint-row">
+        <span class="wallet-dot active" id="wdot-n5"></span>
+        <span class="wallet-dot" id="wdot-n4"></span>
       </div>
 
       <div class="glass-card progress-card">
@@ -1020,16 +1193,11 @@
                 <stop offset="0%" stop-color="#c4b5fd" />
                 <stop offset="100%" stop-color="#8b5cf6" />
               </linearGradient>
-              <linearGradient id="runGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="50%" stop-color="#309df0" />
-                <stop offset="100%" stop-color="#c4b5fd" />
-              </linearGradient>
             </defs>
             <circle class="ring-bg" cx="56" cy="56" r="46"></circle>
             <circle class="ring-fg" id="ring-fg" cx="56" cy="56" r="46"></circle>
-            <circle class="ring-runner" id="ring-runner" cx="56" cy="56" r="46"></circle>
           </svg>
+          <canvas class="ring-led-canvas" id="ring-led-canvas" width="224" height="224"></canvas>
           <div class="ring-label">
             <div class="ring-pct" id="home-pct">0%</div>
             <div class="ring-sub">Progres</div>
@@ -1064,7 +1232,6 @@
           <div class="action-ico">✏️</div>
           <div>
             <div class="action-title" id="quiz-card-title">Quiz JFT A1 (N5)</div>
-            <div class="action-desc">Latihan kata 2–3 kanji sesuai JFT A1–A2.2!</div>
           </div>
         </div>
         <div class="circle-arrow">→</div>
@@ -1082,7 +1249,6 @@
           </div>
           <div>
             <div class="action-title">Flashcard</div>
-            <div class="action-desc">Kartu bolak-balik 3D</div>
           </div>
         </div>
 
@@ -1093,7 +1259,6 @@
           </div>
           <div>
             <div class="action-title">Statistik</div>
-            <div class="action-desc">Progres & akurasi quiz</div>
           </div>
         </div>
       </div>
@@ -1407,6 +1572,7 @@
     }
 
     function switchView(name) {
+      document.body.classList.toggle("view-home-active", name === "home");
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById(`view-${name}`).classList.add("active");
       document.querySelectorAll(".nav-item").forEach(b => {
@@ -1444,8 +1610,13 @@
       } else if (hour >= 11 && hour < 17) {
         greet = "こんにちは！";
       }
-      const greetEl = document.getElementById("hero-greeting");
-      if (greetEl) greetEl.textContent = `${greet} JFT-Basic 合格`;
+      const greetText = `${greet} JFT-Basic 合格`;
+      const g5 = document.getElementById("wc-greeting-n5");
+      const g4 = document.getElementById("wc-greeting-n4");
+      if (g5) g5.textContent = greetText;
+      if (g4) g4.textContent = greetText;
+
+      syncWalletCards();
 
       const list = KANJI_DATA[state.level];
       const total = list.length;
@@ -1462,27 +1633,10 @@
       const circ = 2 * Math.PI * 46;
       const arcLen = (pct / 100) * circ;
       const fg = document.getElementById("ring-fg");
-      const runner = document.getElementById("ring-runner");
 
       fg.style.strokeDasharray = circ;
       fg.style.transition = "none";
       fg.style.strokeDashoffset = circ;
-
-      if (runner) {
-        if (pct <= 0) {
-          runner.style.display = "none";
-        } else {
-          runner.style.display = "block";
-          const streak = Math.min(34, Math.max(14, arcLen * 0.25));
-          const endOffset = -Math.max(0, arcLen - streak);
-          runner.style.strokeDasharray = `${streak.toFixed(1)} ${(circ + 40).toFixed(1)}`;
-          runner.style.setProperty("--run-start", `${streak.toFixed(1)}px`);
-          runner.style.setProperty("--run-end", `${endOffset.toFixed(1)}px`);
-          runner.style.animation = "none";
-          void runner.offsetWidth;
-          runner.style.animation = "lazyRunOneWay 3.8s cubic-bezier(0.35, 0.05, 0.25, 1) infinite";
-        }
-      }
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -1490,6 +1644,8 @@
           fg.style.strokeDashoffset = circ - arcLen;
         });
       });
+
+      startRingLedCanvas(pct);
     }
 
     function renderMateri() {
@@ -1754,6 +1910,227 @@
     document.getElementById("btn-quiz-next").addEventListener("click", loadQuizQuestion);
     document.getElementById("btn-close-quiz").addEventListener("click", () => modalQuiz.classList.remove("open"));
 
+    // --- RUNNING LED CANVAS RING (Loop Mulus Satu Arah) ---
+    let ringLedRaf = null;
+    function hexToRgb(hex) {
+      const h = hex.replace("#", "");
+      return [
+        parseInt(h.slice(0, 2), 16),
+        parseInt(h.slice(2, 4), 16),
+        parseInt(h.slice(4, 6), 16)
+      ];
+    }
+
+    function mixHex(c1, c2, f) {
+      const a = hexToRgb(c1), b = hexToRgb(c2);
+      const r = Math.round(a[0] + (b[0] - a[0]) * f);
+      const g = Math.round(a[1] + (b[1] - a[1]) * f);
+      const bl = Math.round(a[2] + (b[2] - a[2]) * f);
+      return `rgb(${r}, ${g}, ${bl})`;
+    }
+
+    function startRingLedCanvas(targetPct) {
+      const cv = document.getElementById("ring-led-canvas");
+      if (!cv) return;
+      const ctx = cv.getContext("2d");
+      if (ringLedRaf) cancelAnimationFrame(ringLedRaf);
+
+      if (targetPct <= 0) {
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        return;
+      }
+
+      const colors = ["#ffffff", "#309df0", "#c4b5fd", "#8b5cf6", "#ffffff"]; // awal = akhir agar loop mulus
+      const speed = 0.35; // putaran per detik
+      const cx = cv.width / 2;
+      const cy = cv.height / 2;
+      const radius = 92; // 46px * 2 (2x DPR)
+      const strokeW = 20; // pas sama stroke-width: 10 di SVG (2x DPR)
+      const startAngle = -Math.PI / 2;
+      const fillDuration = 1400;
+      const t0 = performance.now();
+
+      function buildGrad(angleOffset) {
+        const g = ctx.createConicGradient(angleOffset, cx, cy);
+        const last = colors.length - 1;
+        for (let i = 0; i <= last; i++) {
+          g.addColorStop(i / last, colors[i]);
+        }
+        return g;
+      }
+
+      function frame(ms) {
+        const elapsed = ms - t0;
+        const p = Math.min(1, elapsed / fillDuration);
+        const ease = 1 - Math.pow(1 - p, 3); // easeOutCubic dari 0 -> targetPct
+        const currentPct = targetPct * ease;
+        const t = (ms / 1000) * speed;
+
+        ctx.clearRect(0, 0, cv.width, cv.height);
+
+        const maxAngle = (currentPct / 100) * Math.PI * 2;
+        if (maxAngle <= 0.001) {
+          ringLedRaf = requestAnimationFrame(frame);
+          return;
+        }
+
+        const endAngle = startAngle + maxAngle;
+        const grad = buildGrad(startAngle + t * Math.PI * 2);
+
+        ctx.lineCap = "round";
+        ctx.strokeStyle = grad;
+
+        // Layer 1: Glow halus mengikuti warna lokal (mirip salinan blur di CSS)
+        ctx.save();
+        ctx.filter = "blur(10px)";
+        ctx.globalAlpha = 0.9;
+        ctx.lineWidth = strokeW + 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.stroke();
+        ctx.restore();
+
+        // Layer 2: Garis utama mulus tanpa putus/bulet-bulet
+        ctx.save();
+        ctx.filter = "none";
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = strokeW;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.stroke();
+        ctx.restore();
+
+        ringLedRaf = requestAnimationFrame(frame);
+      }
+
+      ringLedRaf = requestAnimationFrame(frame);
+    }
+
+    function syncWalletCards() {
+      const c5 = document.getElementById("wcard-n5");
+      const c4 = document.getElementById("wcard-n4");
+      if (!c5 || !c4) return;
+
+      // Bersihkan inline transform sisa drag agar CSS transition smooth jalan mulus
+      [c5, c4].forEach(c => {
+        c.classList.remove("is-dragging");
+        c.style.transform = "";
+        c.style.opacity = "";
+      });
+
+      const isN5 = state.level === "N5";
+      c5.classList.toggle("is-front", isN5);
+      c5.classList.toggle("is-back", !isN5);
+      c4.classList.toggle("is-front", !isN5);
+      c4.classList.toggle("is-back", isN5);
+
+      const d5 = document.getElementById("wdot-n5");
+      const d4 = document.getElementById("wdot-n4");
+      if (d5) d5.classList.toggle("active", isN5);
+      if (d4) d4.classList.toggle("active", !isN5);
+
+      const n5Total = KANJI_DATA.N5.length;
+      const n5Done = KANJI_DATA.N5.filter(k => isLearned("N5", k[0])).length;
+      const n5Pct = n5Total ? Math.round((n5Done / n5Total) * 100) : 0;
+
+      const n4Total = KANJI_DATA.N4.length;
+      const n4Done = KANJI_DATA.N4.filter(k => isLearned("N4", k[0])).length;
+      const n4Pct = n4Total ? Math.round((n4Done / n4Total) * 100) : 0;
+
+      document.getElementById("wc-metric-n5").textContent = `${n5Done} / ${n5Total}`;
+      document.getElementById("wc-sub-n5").textContent = `${n5Pct}% sudah hafal`;
+      document.getElementById("wc-hint-n5").textContent = isN5 ? "N5" : "SLIDE ↕ N5";
+
+      document.getElementById("wc-metric-n4").textContent = `${n4Done} / ${n4Total}`;
+      document.getElementById("wc-sub-n4").textContent = `${n4Pct}% sudah hafal`;
+      document.getElementById("wc-hint-n4").textContent = !isN5 ? "N4" : "SLIDE ↕ N4";
+    }
+
+    (function initWalletSlideOnly() {
+      const stack = document.getElementById("wallet-stack");
+      if (!stack) return;
+
+      let activePointerId = null;
+      let startY = 0;
+      let lastY = 0;
+      let dragging = false;
+
+      function getFrontBack() {
+        const isN5 = state.level === "N5";
+        return {
+          front: document.getElementById(isN5 ? "wcard-n5" : "wcard-n4"),
+          back: document.getElementById(isN5 ? "wcard-n4" : "wcard-n5")
+        };
+      }
+
+      function onStart(e) {
+        if (dragging) return;
+        activePointerId = e.pointerId;
+        startY = e.clientY;
+        lastY = e.clientY;
+        dragging = true;
+        if (stack.setPointerCapture) {
+          try { stack.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        const { front, back } = getFrontBack();
+        if (front) front.classList.add("is-dragging");
+        if (back) back.classList.add("is-dragging");
+      }
+
+      function onMove(e) {
+        if (!dragging || e.pointerId !== activePointerId) return;
+        lastY = e.clientY;
+        const rawDy = lastY - startY;
+        // Batasi tarikan & kasih efek rubber-band ala iOS
+        const dy = Math.max(-130, Math.min(130, rawDy));
+        const progress = Math.min(1, Math.abs(dy) / 110);
+
+        const { front, back } = getFrontBack();
+        if (front) {
+          const frontScale = 1 - progress * 0.05;
+          const frontOpacity = 1 - progress * 0.32;
+          front.style.transform = `translate3d(0, ${dy}px, 0) scale(${frontScale})`;
+          front.style.opacity = frontOpacity;
+        }
+        if (back) {
+          const backY = 26 * (1 - progress);
+          const backScale = 0.935 + progress * 0.065;
+          const backOpacity = 0.78 + progress * 0.22;
+          back.style.transform = `translate3d(0, ${backY}px, 0) scale(${backScale})`;
+          back.style.opacity = backOpacity;
+        }
+      }
+
+      function onEnd(e) {
+        if (!dragging || e.pointerId !== activePointerId) return;
+        dragging = false;
+        activePointerId = null;
+
+        const dy = (e.clientY ?? lastY) - startY;
+        const { front, back } = getFrontBack();
+        if (front) {
+          front.classList.remove("is-dragging");
+          front.style.transform = "";
+          front.style.opacity = "";
+        }
+        if (back) {
+          back.classList.remove("is-dragging");
+          back.style.transform = "";
+          back.style.opacity = "";
+        }
+
+        // Hanya pindah kalau slide vertikal (atas atau bawah) cukup jauh (>= 40px)
+        if (Math.abs(dy) >= 40) {
+          setLevel(state.level === "N5" ? "N4" : "N5");
+        }
+      }
+
+      stack.addEventListener("pointerdown", onStart);
+      stack.addEventListener("pointermove", onMove);
+      stack.addEventListener("pointerup", onEnd);
+      stack.addEventListener("pointercancel", onEnd);
+    })();
+
     function renderAll() {
       renderHome();
       renderMateri();
@@ -1761,14 +2138,8 @@
       renderSettings();
     }
 
+    document.body.classList.add("view-home-active");
     setLevel(state.level || "N5");
-  </script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
   </script>
 </body>
 </html>
