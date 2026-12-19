@@ -1,0 +1,9 @@
+{
+  "appId": "com.dap.kanjijft",
+  "appName": "DAP Kanji",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#0e061d"
+  }
+}
